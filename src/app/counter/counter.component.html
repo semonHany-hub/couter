@@ -1,0 +1,25 @@
+<div class="counter-container">
+  <h1>counter:{{ counter }}</h1>
+  <button (click)="increment()">increment</button>
+  <button (click)="decrement()">decrement</button>
+
+  <div [ngSwitch]="getCounterStatus()">
+    <p
+      *ngSwitchCase="'positive'"
+      [ngStyle]="{ color: 'green' }"
+      [ngClass]="'positive'"
+    >
+      the counter is positive.
+    </p>
+    <p
+      *ngSwitchCase="'neutral'"
+      [ngStyle]="{ color: 'grey' }"
+      [ngClass]="'neutral'"
+    >
+      the counter is neutral.
+    </p>
+    <p *ngSwitchCase="'negative'" style="color: red" class="negative">
+      the counter is negative.
+    </p>
+  </div>
+</div>
